@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAUUSD Research Command Center</title>
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/dashboard_page.css">
+<link rel="stylesheet" href="/static/dashboard_refresh.css">
+<link rel="stylesheet" href="/static/workspace_ui.css">
+<script src="/static/workspace_ui.js"></script>
+<script src="/static/overview_panels.js"></script>
+<link rel="stylesheet" href="/static/setup_controls.css">
+<script src="/static/setup_controls.js"></script>
+<link rel="stylesheet" href="/static/status_readability.css">
+<link rel="stylesheet" href="/static/account_summary.css">
+<script src="/static/account_summary.js" defer></script>
+<link rel="stylesheet" href="/static/navigation_readability.css">
+<link rel="stylesheet" href="/static/signal_list.css">
+<script src="/static/signal_list.js" defer></script>
+<link rel="stylesheet" href="/static/strategy_filters.css">
+<script src="/static/strategy_filters.js" defer></script>
+<link rel="stylesheet" href="/static/chart_controls.css">
+<link rel="stylesheet" href="/static/signal_categories.css">
+<link rel="stylesheet" href="/static/market_snapshot.css">
+<link rel="stylesheet" href="/static/signal_detail.css">
+<script src="/static/signal_detail.js" defer></script>
+<link rel="stylesheet" href="/static/bias_context.css">
+<script src="/static/bias_context.js" defer></script>
+<link rel="stylesheet" href="/static/signal_cards.css">
+<script src="/static/signal_cards.js" defer></script>
+<link rel="stylesheet" href="/static/session_history.css">
+<script src="/static/session_history.js" defer></script>
+<script src="/static/history_filter.js" defer></script>
+<link rel="stylesheet" href="/static/review_navigation.css">
+<script src="/static/review_navigation.js" defer></script>
+<link rel="stylesheet" href="/static/overview_radar.css">
+<script src="/static/overview_radar.js" defer></script>
+<script src="/static/opportunity_export.js" defer></script>
+<link rel="stylesheet" href="/static/radar_cards.css">
+<script src="/static/radar_cards.js" defer></script>
+<link rel="stylesheet" href="/static/connection_help.css">
+<script src="/static/connection_help.js" defer></script>
+<link rel="stylesheet" href="/static/stored_outcomes.css">
+<link rel="stylesheet" href="/static/journal_panel.css">
+<link rel="stylesheet" href="/static/webhook_status.css">
+<link rel="stylesheet" href="/static/trust_overview.css">
+<link rel="stylesheet" href="/static/active_observations.css">
+<link rel="stylesheet" href="/static/setup_cards.css">
+</head>
+<body data-workspace-page="dashboard"><a class="ws-skip" href="#main">Skip to research workspace</a><nav class="ws-nav" aria-label="Research workspace"><a class="ws-brand" href="/">AU <strong>Research workspace</strong></a><div class="ws-links"><a href="/" aria-current="page">Overview</a><a href="/terminal" aria-label="Chart studio"><span class="ws-link-full">Chart studio</span><span class="ws-link-compact" hidden aria-hidden="true">Chart</span></a><a href="/backtest">Analytics</a><a href="/radar" aria-label="Radar lab"><span class="ws-link-full">Radar lab</span><span class="ws-link-compact" hidden aria-hidden="true">Radar</span></a></div><label class="ws-theme"><span class="ws-theme-label">Appearance</span> <select id="workspaceTheme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><span class="ws-safety">Research only · Execution disabled</span></nav>
+<div id="app">
+<header id="top">
+  <div class="brand"><p class="eyebrow">Research workspace</p><div class="logo">XAU<span>/USD</span></div></div>
+  <div class="cw" role="status" aria-live="polite"><div class="quote-connection"><div id="dot"></div><div id="cl">Connecting…</div></div><div class="quote-updated"><span>Server time</span><span id="cts">--:--:--</span></div></div>
+  <section id="quote-strip" aria-labelledby="market-snapshot-heading">
+    <div class="quote-heading"><h2 id="market-snapshot-heading">Market snapshot</h2><span id="quote-verified-label">Feed checks passed</span></div>
+    <p id="quote-unavailable">Waiting for verified market data. Missing quotes are not zero prices.</p>
+    <div id="pb"><span id="quote-price-label">Mid price · USD</span><div id="pv" aria-labelledby="quote-price-label">—</div><div class="quote-change"><span>Since prior scan</span><span id="pc" class="u-muted">—</span><span id="quote-change-note">Previous completed scan or change unavailable.</span></div></div>
+    <dl class="quote-metrics">
+      <div class="ts"><dt class="tsl">Bid · USD</dt><dd class="tsv" id="bv">—</dd></div>
+      <div class="ts"><dt class="tsl">Ask · USD</dt><dd class="tsv" id="av">—</dd></div>
+      <div class="ts"><dt class="tsl">Spread · USD</dt><dd class="tsv" id="spv">—</dd></div>
+      <div class="ts"><dt class="tsl">M5 session context</dt><dd class="tsv" id="sesv">—</dd></div>
+      <div class="ts" id="kz-block"><dt class="tsl">Session window</dt><dd class="tsv" id="kzv">—</dd></div>
+      <div class="ts"><dt class="tsl">Completed scans</dt><dd class="tsv" id="scv">—</dd></div>
+    </dl>
+    <p class="quote-note">Server time is server-local. Session window is a browser-clock timer, not feed health. Displayed prices and spread may be rounded.</p>
+  </section>
+</header>
+<section id="strategy-filters" aria-labelledby="strategy-filter-heading">
+  <div class="strategy-filter-head">
+    <div><h2 id="strategy-filter-heading">Strategy filters</h2><p id="strategy-scroll-hint">11 filters · Scroll to explore</p></div>
+    <div id="strategy-scroll-actions" hidden>
+      <button type="button" id="strategy-prev" aria-label="Previous strategy filters" aria-controls="sbar" aria-disabled="true">←</button>
+      <button type="button" id="strategy-next" aria-label="Next strategy filters" aria-controls="sbar" aria-disabled="true">→</button>
+    </div>
+  </div>
+<div id="sbar" role="group" aria-label="Signal list strategy filters" aria-describedby="strategy-scroll-hint">
+  <span class="sbl">Strategy Filter</span>
+  <button class="stab active" id="allSignalStrategies" onclick="fS('ALL',this)">All Signals</button><div class="sdiv"></div>
+  <button class="stab s1" onclick="fS('S1',this)">S/R Flip Retest</button>
+  <button class="stab s2" onclick="fS('S2',this)">Consolidation Breakout</button>
+  <button class="stab s3" onclick="fS('S3',this)">EMA Trend Continuation</button>
+  <button class="stab s4" onclick="fS('S4',this)">Stop-Hunt Reversal</button>
+  <div class="sdiv"></div>
+  <button class="stab smc" onclick="fS('SMC',this)">SMC / ICT</button>
+  <button class="stab" onclick="fS('BW',this)">Bill Williams</button>
+  <button class="stab vol" onclick="fS('VOL',this)">Volume Intel</button>
+  <div class="sdiv"></div>
+  <button class="stab" onclick="fS('KZ',this)">Killzones</button>
+  <button class="stab" onclick="fS('FIB',this)">Fibonacci</button>
+  <button class="stab" onclick="fS('PROB',this)">Directional score</button>
+  <div id="ssct"></div>
+</div>
+</section>
+<section class="trust-overview" aria-label="Research data checks">
+  <div class="trust-intro"><span>BEFORE YOU REVIEW</span><strong>Check the evidence first</strong><p>Feed checks describe freshness and consistency, not source authentication or trade approval.</p></div>
+  <div class="trust-content">
+    <section id="feed-banner" data-state="waiting" role="status" aria-live="polite"><div><strong id="feed-status">Feed unavailable</strong><span id="feed-detail">Waiting for a completed fresh scanner cycle.</span></div><div class="feed-actions"><button type="button" id="connectionHelpOpen" onclick="document.getElementById('diag-panel').showModal()" aria-haspopup="dialog" aria-controls="diag-panel">Connection help</button><span class="research-only">Research only · Execution disabled</span></div></section>
+    <div class="trust-times" aria-label="Publication times"><div><span>Quote observation · UTC</span><strong id="trust-quote-time">Unavailable</strong></div><div><span>Completed scan · UTC</span><strong id="trust-scan-time">Unavailable</strong></div></div>
+    <div class="calendar-warning"><strong>Economic calendar: not checked by this dashboard</strong><p>The web dashboard scanner does not apply the standalone scanner’s news gate. Its signals and radar may appear around news events, even if a calendar file exists. Check news independently.</p></div>
+  </div>
+</section>
+<div id="main" role="main" tabindex="-1">
+  <!-- LEFT: signal list -->
+  <div id="mid" role="region" aria-label="Verified candle chart"><div class="panel-heading"><div><h2>Market overview</h2><p>Closed candles · Hollow up, solid down</p><div class="chart-key" aria-label="Moving average legend"><span class="ema21">EMA 21 · solid</span><span class="ema50">EMA 50 · dashed</span><span class="ema100">EMA 100 · dotted</span></div></div></div>
+    <div id="chart-hd">
+      <div class="chart-control-group" role="group" aria-labelledby="chart-timeframe-label">
+        <span class="chart-control-label" id="chart-timeframe-label">Chart timeframe</span>
+        <div class="chart-timeframe-buttons">
+          <button type="button" class="ctb active" onclick="sC('M1',this)">M1</button>
+          <button type="button" class="ctb" onclick="sC('M5',this)">M5</button>
+          <button type="button" class="ctb" onclick="sC('M15',this)">M15</button>
+          <button type="button" class="ctb" onclick="sC('H1',this)">H1</button>
+        </div>
+      </div>
+      <div class="chart-control-group" role="group" aria-labelledby="chart-overlays-label">
+        <span class="chart-control-label" id="chart-overlays-label">Chart overlays</span>
+        <div class="chart-overlay-buttons">
+          <button type="button" class="togbtn on" id="tEMA" onclick="tgEMA(this)"><span>EMA 21/50/100</span><span class="chart-toggle-state" aria-hidden="true"></span></button>
+          <button type="button" class="togbtn on" id="tVol" onclick="tgVol(this)"><span>Tick volume</span><span class="chart-toggle-state" aria-hidden="true"></span></button>
+          <button type="button" class="togbtn" id="tLvl" onclick="tgLvl(this)"><span>Trade Levels</span><span class="chart-toggle-state" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div id="chart-summary"><div id="cst" aria-label="Closed-candle chart details" aria-describedby="chart-display-note">Loading chart...</div><p id="chart-display-note">Prices and EMA values are rounded. Volume is broker tick activity, not exchange-traded volume. Spacing follows candle order, not elapsed time; source clock labels omit date and offset.</p></div>
+    </div>
+    <div id="chart-area">
+      <div class="chart-empty" id="chart-empty" role="status" aria-live="polite">
+        <div class="chart-empty-card">
+          <div class="chart-empty-mark">OHLC</div>
+          <div class="chart-empty-title">Waiting for a complete market snapshot</div>
+          <div class="chart-empty-copy">The chart appears after the scanner validates enough closed candles across the available timeframes.</div>
+          <div class="chart-empty-steps">
+            <span class="chart-empty-step">MT5 connected</span>
+            <span class="chart-empty-step">250+ bars</span>
+            <span class="chart-empty-step">Closed candles only</span>
+          </div>
+        </div>
+      </div>
+      <canvas id="cc" role="img" aria-describedby="chart-display-note" aria-label="Closed-candle price chart. No verified candles available.">Closed-candle chart. A verified feed is required.</canvas>
+      <div id="lvl-lbs"><div class="ll e" id="ll-e">ENTRY —</div><div class="ll t" id="ll-t">TP —</div><div class="ll s" id="ll-s">SL —</div></div>
+    </div>
+    <details id="pattern-activity">
+      <summary><span>Signal categories</span><span id="ptot">Total: 0</span><span id="pattern-unavailable-total">Unavailable</span></summary>
+      <div class="pattern-activity-body">
+        <p id="pattern-scope">Counts cover the full verified signal snapshot, not chart or list filters. Not probabilities or trade approvals.</p>
+        <p id="pattern-waiting">Waiting for verified research data. Counts are unavailable, not a confirmed zero.</p>
+        <div id="pbar" role="list" aria-label="Signal category counts">
+          <div class="pp" role="listitem"><span class="pattern-label">S/R flip retest</span><span id="p-s1" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Consolidation breakout</span><span id="p-s2" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">EMA trend pullback</span><span id="p-s3" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Stop-hunt reversal</span><span id="p-s4" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Chart patterns</span><span id="p-ch" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Candlestick patterns</span><span id="p-ca" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Support / resistance</span><span id="p-sr" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">SMC / ICT</span><span id="p-sm" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Indicators</span><span id="p-ind" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Bill Williams</span><span id="p-bw" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Volume</span><span id="p-vol" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Session</span><span id="p-sess" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Killzones</span><span id="p-kz" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Fibonacci</span><span id="p-fib" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Higher-timeframe bias</span><span id="p-htf" class="pattern-value">0</span></div>
+          <div class="pp" role="listitem"><span class="pattern-label">Probability signals</span><span id="p-prob" class="pattern-value">0</span></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- MID: chart -->
+  <div id="left">
+    <section id="bias-overview" aria-labelledby="bias-context-heading">
+      <div id="bblk"><h3 id="bias-context-heading">Directional context</h3>
+        <div id="bias-context-view" hidden><strong id="bias-context-state"></strong><p id="bias-context-counts"></p><p id="bias-context-detail"></p></div>
+        <div id="bdir" class="mixed">SCANNING...</div><div id="btxt">Waiting for scan...</div>
+      </div>
+      <div class="bias-timeframe-heading"><h4 id="bias-timeframe-heading">Open chart timeframe</h4><p id="bias-scope">Counts use the full verified signal snapshot, not list filters. This is context, not trade approval.</p></div>
+      <div id="tfgrid" role="group" aria-labelledby="bias-timeframe-heading" aria-describedby="bias-scope">
+        <button type="button" class="tfc" data-bias-tf="M1" onclick="selTF('M1')" aria-pressed="true"><span class="tfcl">M1</span><span class="tfcs u-muted" id="tsg-M1">—</span><span class="tfcount"><span class="tfcc" id="tcnt-M1">—</span><span class="tfcount-unit">signals</span></span></button>
+        <button type="button" class="tfc" data-bias-tf="M5" onclick="selTF('M5')" aria-pressed="false"><span class="tfcl">M5</span><span class="tfcs u-muted" id="tsg-M5">—</span><span class="tfcount"><span class="tfcc" id="tcnt-M5">—</span><span class="tfcount-unit">signals</span></span></button>
+        <button type="button" class="tfc" data-bias-tf="M15" onclick="selTF('M15')" aria-pressed="false"><span class="tfcl">M15</span><span class="tfcs u-muted" id="tsg-M15">—</span><span class="tfcount"><span class="tfcc" id="tcnt-M15">—</span><span class="tfcount-unit">signals</span></span></button>
+        <button type="button" class="tfc" data-bias-tf="H1" onclick="selTF('H1')" aria-pressed="false"><span class="tfcl">H1</span><span class="tfcs u-muted" id="tsg-H1">—</span><span class="tfcount"><span class="tfcc" id="tcnt-H1">—</span><span class="tfcount-unit">signals</span></span></button>
+      </div>
+    </section>
+    <section id="btcard" aria-labelledby="signal-detail-heading">
+      <h3 tabindex="-1" id="signal-detail-heading">Signal detail</h3>
+      <div id="signal-detail-state" hidden><strong id="signal-detail-state-title"></strong><p id="signal-detail-state-copy"></p></div>
+      <div id="signal-detail-body">
+        <div class="brow"><div id="bpill" class="spill watch">—</div><div id="bstrat" class="u-chip">—</div><h4 id="bname">Waiting...</h4></div>
+        <dl class="lgrid">
+          <div class="lcell fw"><dt class="llbl">Entry · USD</dt><dd class="lval o" id="lv-e">—</dd></div>
+          <div class="lcell"><dt class="llbl">Stop loss · USD</dt><dd class="lval r" id="lv-s">—</dd></div>
+          <div class="lcell"><dt class="llbl">Take profit · USD</dt><dd class="lval g" id="lv-t">—</dd></div>
+          <div class="lcell"><dt class="llbl">Risk / reward</dt><dd class="lval o" id="lv-r">1:—</dd></div>
+          <div class="lcell"><dt class="llbl">Timeframe</dt><dd class="lval" id="lv-f">—</dd></div>
+        </dl>
+        <div class="cw2"><div class="crow"><span>Confidence score</span><span id="cnfp" class="u-green">—</span></div><div class="ctrack" id="confidence-track" aria-hidden="true"><div class="cfill" id="cnfb" style="width:0%;background:var(--green)"></div></div><p class="signal-score-note">Research score, not a calibrated win probability.</p></div>
+        <div id="bnotes"></div>
+        <div id="bcontext" style="display:none"></div>
+        <details id="signal-full-context" hidden><summary>Full research context</summary><p id="signal-full-context-text"></p></details>
+        <p class="signal-detail-note">Research scenario only — not an order or trade approval. Execution disabled. Prices are rounded to cents; positive values below half a cent show &lt; $0.01. Very large values use rounded scientific notation.</p>
+      </div>
+      <nav class="review-return" aria-label="Continue reviewing">
+        <span>Continue reviewing</span>
+        <a href="#signal-list-heading" data-review-target="signals">Research signals <span aria-hidden="true">↓</span></a>
+        <a href="#session-history-heading" data-review-target="history" hidden>Session history <span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
+    <section id="signal-list-panel" aria-labelledby="signal-list-heading">
+    <div class="signal-list-head">
+      <div><h3 tabindex="-1" id="signal-list-heading">Research signals</h3><p id="signal-filter-summary" role="status" hidden></p></div>
+      <button type="button" id="clearSignalFilters" aria-label="Clear signal list filters" hidden>Clear list filters</button>
+    </div>
+    <nav class="review-jump" aria-label="Research signal selection">
+      <p id="signal-review-selection" role="status" aria-live="polite" aria-atomic="true">Select a research signal to view its detail.</p>
+      <a href="#signal-detail-heading" data-review-target="detail" hidden>Go to selected detail <span aria-hidden="true">↑</span></a>
+    </nav>
+    <div id="tftabs" role="group" aria-label="Signal list timeframe filters">
+      <button type="button" class="tftab active" data-signal-tf="ALL" onclick="sL('ALL',this)">All<span class="tc" id="cA">0</span></button>
+      <button type="button" class="tftab" data-signal-tf="M1" onclick="sL('M1',this)">M1<span class="tc" id="c1">0</span></button>
+      <button type="button" class="tftab" data-signal-tf="M5" onclick="sL('M5',this)">M5<span class="tc" id="c5">0</span></button>
+      <button type="button" class="tftab" data-signal-tf="M15" onclick="sL('M15',this)">M15<span class="tc" id="c15">0</span></button>
+      <button type="button" class="tftab" data-signal-tf="H1" onclick="sL('H1',this)">H1<span class="tc" id="cH">0</span></button>
+    </div>
+    <div id="sigwrap"><p id="signal-focus-notice" role="status" aria-live="polite" aria-atomic="true" hidden></p><p id="signal-list-limit" hidden>Only the first 30 matching signals are displayed. Narrow the list filters to review others.</p><p id="signal-card-help">Scores are research confidence, not win probabilities. Missing levels are marked Not available. Prices are rounded to cents; positive values below half a cent show &lt; $0.01. Very large values use rounded scientific notation. Select a card to view its details.</p>
+<div id="siglist" aria-describedby="signal-card-help"><div class="empty">Scanning MT5...</div></div></div>
+    </section>
+  </div>
+
+  <!-- RIGHT: tabbed panel -->
+  <div id="right">
+    <section id="acct" aria-labelledby="account-heading">
+      <div class="account-head">
+        <h3 id="account-heading">Account snapshot</h3>
+        <button type="button" id="accountPrivacy" aria-label="Hide account amounts" aria-controls="accountAmounts" aria-expanded="true" hidden>Hide</button>
+      </div>
+      <p id="accountCurrencyStatus" class="account-currency-status" role="status">Account amounts unavailable. Waiting for a verified snapshot.</p>
+      <dl class="agrid" id="accountAmounts">
+        <div class="acell"><dt class="albl">Balance</dt><dd class="aval u-text" id="ac-b">—</dd></div>
+        <div class="acell"><dt class="albl">Equity</dt><dd class="aval u-text" id="ac-e">—</dd></div>
+        <div class="acell"><dt class="albl">P &amp; L</dt><dd class="aval" id="ac-p">—</dd></div>
+        <div class="acell"><dt class="albl">Free margin</dt><dd class="aval u-cyan" id="ac-f">—</dd></div>
+      </dl>
+      <p id="accountPrivacyNote" role="status" hidden>Amounts hidden on this screen. Show to reveal them. This resets on reload.</p>
+    </section>
+    <section class="ops-console" aria-labelledby="ops-heading">
+      <div class="ops-head">
+        <h3 class="ops-title" id="ops-heading">Feed &amp; scanner</h3>
+        <span class="ops-mode">Shadow only</span>
+      </div>
+      <dl class="ops-grid">
+        <div class="ops-cell"><dt class="ops-k">Feed health</dt><dd class="ops-v" id="ops-health">WAITING</dd></div>
+        <div class="ops-cell"><dt class="ops-k">Scan age</dt><dd class="ops-v" id="ops-age">—</dd></div>
+        <div class="ops-cell"><dt class="ops-k">Ready timeframes</dt><dd class="ops-v" id="ops-tf">—</dd></div>
+        <div class="ops-cell"><dt class="ops-k">Scan duration</dt><dd class="ops-v" id="ops-cycle">—</dd></div>
+      </dl>
+      <div class="ops-note waiting" id="ops-note">Deterministic analysis. No automatic order execution.</div>
+      <p class="ops-explanation">Feed health is not setup approval. Execution disabled. Metrics require a verified feed.</p>
+    </section>
+    <section id="journal-panel" aria-labelledby="journal-heading">
+      <div class="journal-head">
+        <h3 id="journal-heading">Scan journal</h3>
+        <span class="journal-lease" id="journal-lease">Heartbeat lease 300s</span>
+      </div>
+      <div class="journal-filters" role="group" aria-label="Filter scan journal by cycle state">
+        <button type="button" class="journal-filter" data-journal-state="" aria-pressed="true">All</button>
+        <button type="button" class="journal-filter" data-journal-state="committed" aria-pressed="false">Committed</button>
+        <button type="button" class="journal-filter" data-journal-state="committed_after_recovery" aria-pressed="false">Committed after recovery</button>
+        <button type="button" class="journal-filter" data-journal-state="recovered_incomplete" aria-pressed="false">Recovered incomplete</button>
+        <button type="button" class="journal-filter" data-journal-state="staged" aria-pressed="false">In progress</button>
+      </div>
+      <div class="journal-filters" role="group" aria-label="Filter scan journal by time window">
+        <button type="button" class="journal-filter" data-journal-window="" aria-pressed="true">All time</button>
+        <button type="button" class="journal-filter" data-journal-window="24h" aria-pressed="false">Last 24 hours</button>
+        <button type="button" class="journal-filter" data-journal-window="7d" aria-pressed="false">Last 7 days</button>
+        <button type="button" class="journal-filter" data-journal-window="30d" aria-pressed="false">Last 30 days</button>
+      </div>
+      <p class="journal-export"><a class="journal-download" id="journal-download" href="/api/system/cycles?format=csv&amp;limit=500" download>Download CSV</a> <span class="journal-export-note">up to 500 cycles matching the current filters; any truncation is marked in the file</span></p>
+      <p class="journal-summary" id="journal-summary" role="status">Loading scan journal…</p>
+      <div class="journal-table-wrap">
+        <table class="journal-table">
+          <thead><tr><th scope="col">Started (UTC)</th><th scope="col">State</th><th scope="col">Scans</th><th scope="col">Heartbeat</th></tr></thead>
+          <tbody id="journal-rows"></tbody>
+        </table>
+      </div>
+      <p class="journal-empty" id="journal-empty" hidden>No scan cycles recorded yet — the journal fills as the scanner runs.</p>
+      <p class="journal-caption" id="journal-caption" hidden></p>
+      <p class="journal-export"><button type="button" class="journal-filter" id="journal-load-older" hidden>Load older cycles</button></p>
+    </section>
+    <section id="webhook-panel" aria-labelledby="webhook-heading" data-state="unavailable">
+      <h3 id="webhook-heading">Webhook alerts</h3>
+      <p class="webhook-summary" id="webhook-summary" role="status">Loading webhook status…</p>
+      <p class="webhook-detail" id="webhook-detail"></p>
+      <p class="webhook-detail" id="webhook-outcomes">Loading recorded webhook outcomes (scanner + web)…</p>
+      <div class="journal-filters" role="group" aria-label="Filter recent outcomes by event">
+        <button type="button" class="journal-filter" data-outcome-event="" aria-pressed="true">All events</button>
+        <button type="button" class="journal-filter" data-outcome-event="setup_admitted" aria-pressed="false">setup_admitted</button>
+        <button type="button" class="journal-filter" data-outcome-event="cycle_withheld" aria-pressed="false">cycle_withheld</button>
+        <button type="button" class="journal-filter" data-outcome-event="cycle_recovered" aria-pressed="false">cycle_recovered</button>
+        <button type="button" class="journal-filter" data-outcome-event="webhook_test" aria-pressed="false">webhook_test</button>
+        <button type="button" class="journal-filter" data-outcome-event="webhook" aria-pressed="false">webhook</button>
+      </div>
+      <div class="journal-filters" role="group" aria-label="Filter recent outcomes by time window">
+        <button type="button" class="journal-filter" data-outcome-window="" aria-pressed="true">All time</button>
+        <button type="button" class="journal-filter" data-outcome-window="24h" aria-pressed="false">Last 24 hours</button>
+        <button type="button" class="journal-filter" data-outcome-window="7d" aria-pressed="false">Last 7 days</button>
+        <button type="button" class="journal-filter" data-outcome-window="30d" aria-pressed="false">Last 30 days</button>
+      </div>
+      <p class="journal-export"><a class="journal-download" id="webhook-outcomes-download" href="/api/webhook/outcomes?format=csv&amp;limit=100" download>Download CSV</a> <span class="journal-export-note">up to 100 outcomes matching the current event and time-window filters; any truncation is marked in the file</span></p>
+      <p class="webhook-detail" id="webhook-outcomes-note" hidden>Loading recent outcomes…</p>
+      <ul class="webhook-outcome-list" id="webhook-outcome-list" hidden></ul>
+      <p class="journal-export"><button type="button" class="journal-filter" id="webhook-outcomes-show-more" hidden>Show more</button></p>
+      <p class="webhook-scope" id="webhook-scope">Configuration above: web app only (environment configuration). Scanner --webhook-url / --webhook-events flags are separate and not shown; setup_admitted is scanner-only and is never sent by the web app. Recorded outcomes cover both the scanner and the web app, which append to the same history file.</p>
+    </section>
+
+    <!-- Tab switcher -->
+    <div class="rpanel-tabs" role="tablist" aria-label="Research panels">
+      <button type="button" class="rpanel-tab active" id="overview-tab-radar" role="tab" aria-controls="tab-radar" aria-selected="true" tabindex="0" onclick="switchTab('radar',this)"><span class="panel-tab-label">Radar</span><span class="badge" id="tab-badge-radar">0</span></button>
+      <button type="button" class="rpanel-tab" id="overview-tab-setups" role="tab" aria-controls="tab-setups" aria-selected="false" tabindex="-1" onclick="switchTab('setups',this)"><span class="panel-tab-label">Setups</span><span class="badge" id="tab-badge-setups">—</span></button>
+      <button type="button" class="rpanel-tab" id="overview-tab-backtest" role="tab" aria-controls="tab-backtest" aria-selected="false" tabindex="-1" onclick="switchTab('backtest',this)"><span class="panel-tab-label">Backtest</span></button>
+      <button type="button" class="rpanel-tab" id="overview-tab-active" role="tab" aria-controls="tab-active" aria-selected="false" tabindex="-1" onclick="switchTab('active',this)"><span class="panel-tab-label">Active</span><span class="badge gold" id="tab-badge-active">—</span></button>
+      <button type="button" class="rpanel-tab" id="overview-tab-alerts" role="tab" aria-controls="tab-alerts" aria-selected="false" tabindex="-1" onclick="switchTab('alerts',this)"><span class="panel-tab-label">History</span></button>
+    </div>
+
+    <!-- TAB 0: Developing Opportunity Radar -->
+    <div class="rpanel-content active u-panel-col" id="tab-radar" role="tabpanel" aria-labelledby="overview-tab-radar" tabindex="0">
+      <section class="radar-summary" aria-labelledby="overview-radar-heading">
+        <h3 id="overview-radar-heading">Opportunity Radar</h3>
+        <p class="overview-radar-scope">Closed-candle research scenarios, not orders. Scores are not win probabilities. Execution disabled.</p>
+        <div class="radar-tools">
+          <div class="overview-radar-filter-group" role="group" aria-labelledby="overview-radar-filter-heading">
+            <h4 id="overview-radar-filter-heading">Scenario filter</h4>
+            <button type="button" class="radar-filter active" data-radar-filter="ALL" onclick="setRadarFilter('ALL',this)"><span>All scenarios</span><span class="overview-radar-filter-state" aria-hidden="true" hidden></span></button>
+            <button type="button" class="radar-filter" data-radar-filter="ACTIONABLE" onclick="setRadarFilter('ACTIONABLE',this)"><span>Triggered</span><span class="overview-radar-filter-state" aria-hidden="true" hidden></span></button>
+            <button type="button" class="radar-filter" data-radar-filter="RELEASE" onclick="setRadarFilter('RELEASE',this)"><span>Release candidates</span><span class="overview-radar-filter-state" aria-hidden="true" hidden></span></button>
+          </div>
+          <p id="overview-radar-classification-note">Triggered and release candidate are research classifications, not permission to trade.</p>
+          <span class="radar-counts" id="radar-counts">0 scenarios</span>
+          <p id="overview-radar-summary" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          <button type="button" id="overview-radar-clear" hidden>Clear Radar filter</button>
+          <div class="overview-radar-export-group">
+            <a class="radar-export" role="link" href="/api/opportunities/export.csv" aria-describedby="overview-radar-export-note">Export full snapshot CSV</a>
+            <p id="overview-radar-export-note">Exports the full current snapshot, not just this display filter. Requires a verified feed. The server snapshot may differ from the screen.</p>
+            <details class="overview-export-details"><summary>CSV safety and data details</summary><p>Missing fields are blank; malformed fields stop the export. Common formula-like text is prefixed with an apostrophe. Spreadsheets may change text or numeric precision; check import settings.</p></details>
+            <p id="overview-export-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          </div>
+        </div>
+      </section>
+      <div class="radar-list" id="radar-list">
+        <div class="radar-empty">Scanning closed M5, M15 and H1 candles for nearby support and resistance zones…</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: Best Upcoming Setups -->
+    <div class="rpanel-content u-panel-col" id="tab-setups" role="tabpanel" aria-labelledby="overview-tab-setups" tabindex="0" hidden>
+      <div class="noise-notice" id="noise-notice">
+        <strong>Research setup rules</strong> — At least three matched categories and the enabled filters are required. Risk/reward must be a valid finite number. Categories use name/type heuristics; each unique observation contributes at most one category. Matches are not independent confirmation. Scores are not trade approval; execution is disabled.
+      </div>
+      <div class="expiry-slider-wrap">
+        <label for="expiry-input">Hide setups after</label>
+        <input type="range" id="expiry-input" min="5" max="60" value="30" step="5" aria-label="Hide setups after" aria-describedby="setup-expiry-help" oninput="updateExpiry(this.value)">
+        <span id="expiry-val" aria-hidden="true">30m</span>
+        <details class="setup-help"><summary>About the expiry timer</summary><p id="setup-expiry-help">Time since first qualifying evaluation for this observation key, including time hidden or offline. New event IDs and page reloads reset the timer. This does not place or close orders.</p></details>
+        <button id="multitf-toggle" onclick="toggleMultiTF(this)" aria-label="H1 conflict filter" aria-describedby="setup-h1-help" title="H1 conflict filter is off">H1 conflict filter</button>
+        <details class="setup-help"><summary>How the H1 filter works</summary><p id="setup-h1-help">When on, hides non-H1 setups that conflict with the separate H1 closed-candle bias or when that context is unavailable. An explicit neutral H1 does not block them. This is a heuristic, not trade approval.</p></details>
+        <p id="setup-h1-current">H1 context: unavailable.</p>
+      </div>
+      <div id="setup-filter-row" class="setup-hdr" role="group" aria-label="Setup quality filters">
+        <span class="setup-hdr-title">Setup quality filters</span>
+        <button class="setup-filter-pill on" id="fpill-rr" onclick="toggleSetupFilter('rr',this)">R:R ≥ 1:3</button>
+        <button class="setup-filter-pill on" id="fpill-conf" onclick="toggleSetupFilter('conf',this)">Confidence ≥ 75%</button>
+        <button class="setup-filter-pill on" id="fpill-session" aria-describedby="setup-session-help" onclick="toggleSetupFilter('session',this)">Session quality</button>
+        <span id="setup-quality-bar"></span>
+      </div>
+      <details class="setup-help"><summary>How the session filter works</summary><p id="setup-session-help">When on, this filter hides setups unless a recognized, unflagged session label is present in that setup’s timeframe. Missing, conflicting or time-inconsistent labels are unavailable. Labels reflect the latest closed candle’s decision time for that timeframe, not the current clock. This is a research heuristic, not session verification.</p></details>
+      <section id="setup-session-status" aria-labelledby="setup-session-heading" aria-live="polite"><h4 id="setup-session-heading">Session filter status</h4><p id="setup-session-mode">Waiting for verified research data.</p><ul id="setup-session-timeframes"></ul></section>
+      <section id="setup-data-quality" aria-labelledby="setup-data-quality-title" aria-live="polite" hidden><h4 id="setup-data-quality-title">Setup data unavailable</h4><p id="setup-data-quality-message"></p><ul id="setup-data-quality-frames"></ul><p id="setup-data-quality-h1"></p></section>
+      <div id="setups-list" class="u-scroll-flex">
+        <div class="setup-empty"><strong>Waiting for verified research data</strong><p>Setups appear after a verified scanner snapshot. Unavailable data is not a confirmed empty result.</p></div>
+      </div>
+    </div>
+
+    <!-- TAB BACKTEST: Mini Backtest for Best Setups -->
+    <div class="rpanel-content u-panel-col" id="tab-backtest" role="tabpanel" aria-labelledby="overview-tab-backtest" tabindex="0" hidden>
+      <header id="bt-header">
+        <div class="bt-heading-row"><h3 id="stored-outcomes-heading">Stored research outcomes</h3><button type="button" id="bt-run-btn" onclick="btLoadResults()" aria-controls="bt-results">Refresh</button></div>
+        <p>Reads saved Best Setup observations. Stored setups use separate rules; the current Setups filters do not control this history. Refresh does not start a live MT5 backtest.</p>
+      </header>
+      <aside class="bt-scope-note">Sampled bid/ask boundaries, not broker fills. Quote coverage, gaps and costs are unmeasured; a recorded crossing may not be the first market crossing. Summary and strategy totals may mix policies and methods; legacy outcomes are not revalidated.</aside>
+      <p id="bt-generated" class="bt-snapshot-time"></p>
+      <p id="bt-view-status" role="status" aria-live="polite" aria-atomic="true">Checking stored outcomes…</p>
+      <div id="bt-db-stats" hidden></div>
+      <!-- Progress -->
+      <div id="bt-prog-wrap" style="display:none;padding:8px 12px;border-bottom:1px solid var(--line);flex-shrink:0">
+        <div class="u-row">
+          <div class="u-track"><div id="bt-prog-fill" style="height:100%;border-radius:2px;background:var(--green);width:0%;transition:width .4s"></div></div>
+          <span id="bt-prog-pct" class="u-pct">0%</span>
+        </div>
+        <div id="bt-prog-msg" class="u-fs11-muted">Starting...</div>
+      </div>
+      <!-- Results area -->
+      <div id="bt-results" aria-labelledby="stored-outcomes-heading" aria-busy="false">
+        <div id="bt-idle">
+          <h4 id="bt-state-title">Checking stored outcomes</h4>
+          <p id="bt-state-detail">Statistics appear only after a successful read of completed observations.</p>
+        </div>
+        <div id="bt-data" hidden style="display:none">
+          <!-- Summary cards -->
+          <p id="bt-sample-badge" class="bt-sample-badge" hidden></p>
+          <p id="bt-denominator" class="bt-denominator"></p>
+          <div class="bt-summary-grid">
+            <div class="bt-card" id="btc-wr">
+              <div class="bt-card-label">Observed win rate</div>
+              <div class="bt-card-val" id="btv-wr">—</div>
+              <div class="bt-card-sub" id="bts-wr">—</div>
+            </div>
+            <div class="bt-card" id="btc-r">
+              <div class="bt-card-label">Total observed R</div>
+              <div class="bt-card-val" id="btv-r">—</div>
+              <div class="bt-card-sub" id="bts-r">—</div>
+            </div>
+            <div class="bt-card">
+              <div class="bt-card-label">Profit Factor</div>
+              <div class="bt-card-val" id="btv-pf">—</div>
+              <div class="bt-card-sub" id="bts-pf">Positive R ÷ absolute negative R</div>
+            </div>
+            <div class="bt-card">
+              <div class="bt-card-label">Expectancy</div>
+              <div class="bt-card-val" id="btv-exp">—</div>
+              <div class="bt-card-sub">Average R per completed observation</div>
+            </div>
+          </div>
+          <!-- Extra stats row -->
+          <div class="bt-extra-grid">
+            <div class="bt-stat"><div class="bt-stat-l">Completed</div><div class="bt-stat-v" id="btv-tot">—</div></div>
+            <div class="bt-stat"><div class="bt-stat-l">Average win · R</div><div class="bt-stat-v" id="btv-aw">—</div><div class="bt-stat-sub" id="bts-aw"></div></div>
+            <div class="bt-stat"><div class="bt-stat-l">Max decline · firing order · R</div><div class="bt-stat-v u-red" id="btv-dd">—</div></div>
+          </div>
+          <!-- Equity curve mini chart -->
+          <div class="u-card">
+            <div class="bt-curve-heading">Cumulative observed R · firing order</div>
+            <p id="bt-curve-summary" class="bt-curve-summary">The curve is not account equity.</p><div class="u-chart-150"><canvas id="bt-eq-canvas" aria-hidden="true"></canvas></div><details class="bt-curve-table"><summary>View cumulative R values</summary><ol id="bt-curve-values"></ol></details>
+          </div>
+          <!-- Monte Carlo mini -->
+          <div id="bt-mc-block" hidden class="u-card">
+            <div class="u-label">Monte Carlo — 200 simulations</div>
+            <div class="u-chart-80"><canvas id="bt-mc-canvas"></canvas></div>
+            <div id="bt-mc-note" class="u-hint"></div>
+          </div>
+          <!-- Strategy breakdown -->
+          <h4 class="bt-section-heading">By strategy</h4>
+          <div id="bt-strat-list"></div>
+          <h4 class="bt-section-heading">Grades by scoring policy and outcome method</h4><p class="bt-cohort-note">Cohorts are separate; unknown or legacy rules are not compared. These observations are not trading performance.</p>
+          <div id="bt-grade-section" class="u-grid3"></div>
+          <h4 class="bt-section-heading">By timeframe</h4>
+          <div id="bt-tf-section" class="u-grid4"></div>
+          <h4 class="bt-section-heading">Recent completed observations</h4>
+          <div class="u-card-sm"><div id="bt-trades-list"></div></div>
+          <div id="bt-export-msg" style="display:none;font-size:11px;padding:3px 7px;border-radius:3px;background:color-mix(in srgb,var(--green) 10%,var(--panel));margin-bottom:4px"></div>
+          <!-- Regime -->
+          <h4 class="bt-section-heading">Stored regime context</h4>
+          <div id="bt-regime-list"></div>
+          <div class="u-note">
+            <span class="u-gold">⚠ Reminder:</span> Backtest results show historical performance only. Past patterns do not guarantee future results.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Active Playbook Setups -->
+    <div class="rpanel-content u-panel-col" id="tab-active" role="tabpanel" aria-labelledby="overview-tab-active" tabindex="0" hidden>
+      <nav class="review-jump active-review" aria-label="Active observation selection">
+        <p id="active-review-selection" role="status" aria-live="polite" aria-atomic="true">Select a current observation to review its detail.</p>
+        <a href="#signal-detail-heading" data-review-target="detail" hidden>Go to selected detail <span aria-hidden="true">↑</span></a>
+      </nav>
+      <div id="strat-panel" class="u-strat-scroll">
+        <p class="active-empty">Waiting for a verified feed.</p>
+      </div>
+      <section id="cl-blk" aria-labelledby="cl-title"><h3 id="cl-title">Research checklist</h3><p class="active-disclaimer">Heuristics for the selected observation, not trade approval. Context uses recognized observations in the selected timeframe; missing or conflicting context is unavailable. Alligator “matched” means not sleeping, not directional alignment. Decision times are nominal candle closes, not a live session clock.</p><div id="cl-items"><p class="active-empty">Select a current observation to view its checklist.</p></div></section>
+    </div>
+
+    <!-- TAB 3: Alert History -->
+    <div class="rpanel-content u-panel-col" id="tab-alerts" role="tabpanel" aria-labelledby="overview-tab-alerts" tabindex="0" hidden>
+      <header class="history-head"><h3 tabindex="-1" id="session-history-heading">Session signal history</h3><p id="session-history-scope">Signals observed on this page, not executed trades. Reload clears this history. Up to 80 recent entries are kept. This is a subset: eligible cycles record a top observation, at most one per name and timeframe while retained—not every scanner signal.</p><p id="session-history-count"></p><p id="session-history-status"></p>
+        <nav class="review-jump" aria-label="History selection">
+          <p id="history-review-selection">Select a current history entry to view its detail.</p>
+          <a href="#signal-detail-heading" data-review-target="detail" hidden>Go to selected detail <span aria-hidden="true">↑</span></a>
+        </nav>
+      </header>
+      <section id="history-filter-panel" class="history-filter-panel" aria-label="Filter session history" hidden>
+        <label for="history-search">Search retained history</label>
+        <input id="history-search" type="search" maxlength="120" placeholder="Name, timeframe or signal" autocomplete="off">
+        <label for="history-direction-filter">Direction</label>
+        <select id="history-direction-filter"><option value="all">All directions</option><option value="buy">Buy</option><option value="sell">Sell</option><option value="watch">Watch</option></select>
+        <button type="button" id="history-filter-clear" hidden>Clear history filters</button>
+        <p id="history-filter-results" role="status" aria-live="polite" hidden></p>
+        <p id="history-filter-empty" hidden>No retained entries match these filters. Clear the filters to see all retained history.</p>
+      </section>
+      <div id="alog" class="u-flex1" aria-labelledby="session-history-heading" aria-describedby="session-history-scope session-history-status"><div class="empty">No alerts yet...</div></div>
+    </div>
+
+  </div><!-- /right -->
+</div>
+<div id="sbar2">
+  <span id="smsg">● Connecting to MT5...</span><div class="sbv"></div>
+  <span id="sbias">Bias: —</span><div class="sbv"></div><span id="sday">—</span><div class="sbv"></div>
+  <span id="emsg"></span><span class="u-ml-auto" id="slp">Logs: logs/signals_YYYYMMDD.log</span>
+</div>
+</div>
+
+
+<!-- Nonmodal research observation; never an order approval. -->
+<aside id="grade-a-toast" hidden aria-labelledby="research-alert-title" aria-describedby="research-alert-note">
+  <header class="research-alert-head"><div><p class="research-alert-eyebrow">Latest observation</p><h2 id="research-alert-title">Grade A research alert</h2></div><button id="research-alert-dismiss" type="button">Dismiss</button></header>
+  <h3 id="toast-name">—</h3>
+  <p id="toast-body">—</p>
+  <dl id="toast-levels" class="research-alert-levels">
+    <div><dt>Entry · USD</dt><dd id="alert-entry">—</dd></div><div><dt>Invalidation / SL · USD</dt><dd id="alert-sl">—</dd></div>
+    <div><dt>Target · USD</dt><dd id="alert-tp">—</dd></div><div><dt>Risk/reward</dt><dd id="alert-rr">—</dd></div>
+  </dl>
+  <p id="research-alert-note">Heuristic research scores, not win probabilities or trade approval. Execution disabled. A name, timeframe and direction can alert only once per page load, even after feed recovery.</p>
+  <div class="research-alert-actions"><button id="research-alert-pin" type="button" aria-pressed="false">Keep open</button><button id="research-alert-permission" type="button">Enable desktop alerts</button></div>
+  <p id="research-alert-lifetime">Closes after 15 seconds of unpaused viewing. Hover, focus or Keep open to pause.</p>
+  <p id="research-alert-permission-status"></p>
+</aside>
+<p id="research-alert-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+<link rel="stylesheet" href="/static/research_alert.css">
+<script src="/static/research_alert.js"></script>
+
+<dialog id="diag-panel" aria-labelledby="diag-title" aria-describedby="diag-intro">
+  <div class="diag-box">
+    <header class="diag-header">
+      <div class="diag-topline"><p class="diag-eyebrow">Connection help</p><form method="dialog"><button type="submit" class="diag-close" autofocus aria-label="Close connection help">Close</button></form></div>
+      <h2 id="diag-title">Get your feed connected</h2>
+      <p id="diag-intro">Check the app and MetaTrader 5 connection. These steps do not place orders or change your settings.</p>
+    </header>
+    <section class="diag-status" aria-labelledby="diag-status-title">
+      <h3 id="diag-status-title">Current feed status</h3>
+      <p id="diag-msg" role="status" aria-live="polite">The dashboard feed banner shows the current connection status.</p>
+      <p id="diag-retry">This guide does not verify the connection or start a scanner.</p>
+    </section>
+    <section class="diag-checks" aria-labelledby="diag-checks-title">
+      <h3 id="diag-checks-title">What to check</h3>
+      <ol id="diag-steps">
+        <li><strong>Keep one app launcher running</strong><p>Use START.bat or START_SCANNER.bat, not both for the same installation. Keep its console open to see errors.</p></li>
+        <li><strong>Open MetaTrader 5</strong><p>Log in to your own broker account in the terminal. Never paste broker passwords into chat or help files.</p></li>
+        <li><strong>Check your gold symbol</strong><p>Open Market Watch (Ctrl+M), choose Show All, and check that your broker’s gold symbol is available. Broker symbol names can differ.</p></li>
+        <li><strong>Review the launcher message</strong><p>If data stays unavailable, check the console and START_HERE guide in your app folder. Do not bypass ownership or freshness checks.</p></li>
+      </ol>
+    </section>
+    <aside class="diag-safety"><strong>Research only · Execution disabled</strong><p>Do not enable algorithmic trading just to follow this guide. An unavailable feed is not a confirmed no-signal result.</p></aside>
+    <footer class="diag-footer"><span>Escape also closes this help.</span><form method="dialog"><button type="submit" id="connectionHelpClose">Return to dashboard</button></form></footer>
+  </div>
+</dialog>
+<div id="eb"></div>
+
+<script src="/static/stored_outcomes.js"></script>
+<script src="/static/journal_panel.js"></script>
+<script src="/static/webhook_status.js"></script>
+<script src="/static/trust_overview.js"></script>
+<script src="/static/live_safety.js"></script>
+<script src="/static/dashboard_view.js"></script>
+<script src="/static/dashboard_page.js"></script>
+</body>
+</html>

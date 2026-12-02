@@ -1,0 +1,15 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+/* v2.5.151 (Bundle B) — webhook status block; recorded
+   outcomes line v2.5.152 Bundle B (reuses .webhook-detail).
+   Tokens only;
+   definitions live in tokens.css. State is labelled in text,
+   never colour alone. */
+#app #webhook-panel{padding:16px;border-bottom:1px solid var(--line);background:var(--panel)}
+#app #webhook-heading{font-size:16px;line-height:1.4;font-weight:700;color:var(--text);margin:0}
+#app .webhook-summary{margin:10px 0 0;color:var(--text);font-size:13px;line-height:1.55;font-weight:650;overflow-wrap:anywhere}
+#app #webhook-panel[data-state="on"] .webhook-summary{color:var(--green)}
+#app #webhook-panel[data-state="misconfigured"] .webhook-summary{color:var(--orange)}
+#app .webhook-detail{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#app .webhook-outcome-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+#app .webhook-outcome-list li{overflow-wrap:anywhere}
+#app .webhook-scope{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.55}

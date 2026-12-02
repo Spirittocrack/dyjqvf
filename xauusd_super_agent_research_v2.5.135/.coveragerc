@@ -1,0 +1,27 @@
+# Coverage configuration (v2.5.138, T10). The v2.5.138 audit measured
+# 84% overall with no config in the repo; this file pins the measured
+# setup so the number is reproducible:
+#   coverage run -m unittest discover -s tests -p "test_*.py"
+#   coverage report
+# Attribution (v2.5.139, T6 — fixed): the exec-scope harnesses now
+# compile extracted AST nodes under the production file's real path
+# (tests/scope_builder.compile_production), so executed production
+# lines attribute to the file that ran. Measured after the fix:
+# server.py 41% -> 75%, scanner.py 75% -> 82%, TOTAL 86% -> 89%.
+# Residual caveat: scope_builder's own string execs of whole-module
+# sources still attribute to '<string>', so figures remain a slight
+# lower bound.
+[run]
+branch = False
+omit =
+    */tests/*
+    */archive/*
+    */HELPING_DOCS/*
+    */docs/*
+
+[report]
+skip_empty = True
+sort = Cover
+# One harness executes the project directory itself as a module;
+# its pseudo-file has no source to display.
+ignore_errors = True

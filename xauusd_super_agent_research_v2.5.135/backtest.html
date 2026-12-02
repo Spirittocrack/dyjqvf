@@ -1,0 +1,156 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAUUSD Backtest & Analytics</title>
+<script src="/static/vendor/chart.umd.js"></script>
+
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/backtest_page.css">
+<link rel="stylesheet" href="/static/workspace_ui.css">
+<script src="/static/workspace_ui.js"></script>
+<link rel="stylesheet" href="/static/analytics_readability.css">
+<script src="/static/analytics_strategy.js"></script>
+<link rel="stylesheet" href="/static/navigation_readability.css">
+</head>
+<body data-workspace-page="backtest"><a class="ws-skip" href="#workspace-content">Skip to workspace</a><nav class="ws-nav" aria-label="Research workspace"><a class="ws-brand" href="/">AU <strong>Research workspace</strong></a><div class="ws-links"><a href="/">Overview</a><a href="/terminal" aria-label="Chart studio"><span class="ws-link-full">Chart studio</span><span class="ws-link-compact" hidden aria-hidden="true">Chart</span></a><a href="/backtest" aria-current="page">Analytics</a><a href="/radar" aria-label="Radar lab"><span class="ws-link-full">Radar lab</span><span class="ws-link-compact" hidden aria-hidden="true">Radar</span></a></div><label class="ws-theme"><span class="ws-theme-label">Appearance</span> <select id="workspaceTheme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><span class="ws-safety">Research only · Execution disabled</span></nav>
+<aside class="workspace-calendar-notice" aria-label="Economic calendar limitation"><strong>Economic calendar not checked by the web scanner.</strong> Live signals and radar may appear around news events; check news independently.</aside>
+
+<div id="topbar">
+  <div class="logo">XAU/<span>USD</span></div>
+  <a class="back-link" href="/">← Live Scanner</a>
+  <span class="u-sub">Backtest & Analytics</span>
+  <button id="run-btn" disabled title="Live MT5 history fetching is disabled for connection safety">Live run disabled</button>
+  <button id="cancel-btn" onclick="cancelBacktest()">Cancel</button>
+  <button class="back-link" onclick="loadResults()">Refresh saved results</button><span id="top-status" role="status">Historical results only — use saved-history offline backtesting</span>
+</div>
+
+<!-- LIVE PROGRESS BAR -->
+<div id="progress-wrap">
+  <div class="prog-inner">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-pct" id="prog-pct">0%</div>
+  </div>
+  <div class="prog-msg" id="prog-msg" aria-live="polite">Starting...</div>
+</div>
+
+<main class="page" id="workspace-content" tabindex="-1">
+  <div class="warning">
+    Live MT5 backtest fetching is disabled because a second feed shares the scanner’s process-global connection. View existing historical results here. For saved CSV data, use research_backtest.py with explicit spread, slippage and commission assumptions. Historical results do not establish a proven edge or predict future performance.
+  </div>
+
+  <div id="error-panel" role="alert"></div>
+
+  <!-- Idle state -->
+  <div id="idle-msg">
+    <h3>No Backtest Results Yet</h3>
+    <p>Live MT5 runs are disabled. Run <code>python research_backtest.py history.csv --timeframe M15 --output data/offline_research_results.json</code> with a valid closed-bar CSV. Offline research output is a separate report; it is not automatically imported into this legacy dashboard.<br><br>
+    This page displays validated saved legacy results only. Offline research reports remain separate; this interface does not start a live run or automatically import them.</p>
+  </div>
+
+  <!-- Results (hidden until loaded) -->
+  <div id="results" role="region" aria-label="Saved backtest results" style="display:none">
+
+    <!-- Summary -->
+    <div class="section">
+      <h2>Performance Summary</h2>
+      <p id="an-sample-badge" class="bt-sample-badge" role="status" hidden></p>
+      <p id="an-denominator" class="bt-denominator"></p>
+      <div class="cg g4">
+        <div class="scard hi"><div class="sl">Win Rate</div><div class="sv" id="s-wr">—</div><div class="sb" id="s-wr2">—</div></div>
+        <div class="scard"><div class="sl">Gross Historical R</div><div class="sv" id="s-r">—</div><div class="sb" id="s-r2">—</div></div>
+        <div class="scard"><div class="sl">Profit Factor</div><div class="sv" id="s-pf">—</div><div class="sb">Gross wins ÷ gross losses</div></div>
+        <div class="scard"><div class="sl">Expectancy</div><div class="sv" id="s-exp">—</div><div class="sb">Average R per trade</div></div>
+      </div>
+      <div class="cg g4">
+        <div class="scard"><div class="sl">Total Trades</div><div class="sv" id="s-tot">—</div><div class="sb" id="s-tot2">—</div></div>
+        <div class="scard ok"><div class="sl">Avg Win</div><div class="sv" id="s-aw">—</div><div class="sb">R per winning trade</div></div>
+        <div class="scard bad"><div class="sl">Avg Loss</div><div class="sv" id="s-al">—</div><div class="sb">R per losing trade</div></div>
+        <div class="scard"><div class="sl">Max Drawdown</div><div class="sv" id="s-dd">—</div><div class="sb">Worst cumulative loss</div></div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="cg g2 u-mb20">
+      <div class="cc"><h3>Input-order cumulative R</h3><div class="cw"><canvas id="eq-chart" role="img" aria-label="Equity curve: input-order cumulative R"></canvas></div></div>
+      <div class="cc">
+        <h3>Monte Carlo — hypothetical balance scenarios</h3>
+        <div class="cw"><canvas id="mc-chart" role="img" aria-label="Monte Carlo simulation outcome distribution"></canvas></div>
+        <div class="mc-note" id="mc-note">Run backtest to see Monte Carlo.</div>
+      </div>
+    </div>
+
+    <!-- Strategy table -->
+    <div class="section">
+      <h2 id="strategyHeading">Historical Strategy Breakdown</h2>
+      <div id="strategyBreakdown" class="cc">
+        <div id="strategyViewControls" class="strategy-view-controls" role="group" aria-label="Strategy breakdown view" hidden>
+          <span class="strategy-view-label">View results</span>
+          <button type="button" id="strategyTableBtn" aria-controls="strategyTableView" aria-pressed="true">Table</button>
+          <button type="button" id="strategyCardsBtn" aria-controls="strategyCardsView" aria-pressed="false">Cards</button>
+        </div>
+        <p id="strategyViewStatus" class="strategy-view-status" role="status" hidden></p>
+        <div id="strategyTableView">
+          <p id="strategyTableHint" class="strategy-table-hint">Scroll horizontally to see all columns.</p>
+          <div class="ws-table" tabindex="0" role="region" aria-label="Historical strategy breakdown, scroll horizontally" aria-describedby="strategyTableHint">
+        <table class="stable">
+          <thead><tr>
+            <th scope="col">Strategy</th><th scope="col">Trades</th><th scope="col">Win Rate</th><th scope="col">Win Bar</th>
+            <th scope="col">Total R</th><th scope="col">Avg R/trade</th><th scope="col">Observed R</th>
+          </tr></thead>
+          <tbody id="strat-tbody"></tbody>
+        </table>
+          </div>
+        </div>
+        <div id="strategyCardsView" class="strategy-cards" role="region" aria-labelledby="strategyHeading" hidden></div>
+      </div>
+    </div>
+
+    <!-- Confluence + Regime side by side -->
+    <div class="cg g2 u-mb20">
+
+      <div class="section u-m0">
+        <h2>Live Confluence Score</h2>
+        <p class="confluence-scope">Heuristic name/type matches across current eligible signals, using the same exclusive-matching-v2 category policy as Overview. Each unique observation contributes at most one category. Matches are not independent confirmations or a win probability. Overview groups by timeframe; Analytics combines them.</p>
+        <div class="confgrid">
+          <div class="confcard">
+            <div class="confdir u-green">▲ BUY</div>
+            <div class="confgrade u-gold" id="cg-buy">—</div>
+            <div class="confact" id="ca-buy">—</div>
+            <div id="cr-buy" class="u-mt8"></div>
+          </div>
+          <div class="confcard">
+            <div class="confdir u-red">▼ SELL</div>
+            <div class="confgrade u-gold" id="cg-sell">—</div>
+            <div class="confact" id="ca-sell">—</div>
+            <div id="cr-sell" class="u-mt8"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section u-m0">
+        <h2>Win Rate by Pattern Type</h2>
+        <div class="cc u-p12"><div class="cw2"><canvas id="type-chart" role="img" aria-label="Win rate by pattern type"></canvas></div></div>
+      </div>
+
+    </div>
+
+    <!-- Regime -->
+    <div class="section">
+      <h2>Current Market Regime — Which Strategies Fit Right Now</h2>
+      <div class="rgrid" id="regime-grid"></div>
+    </div>
+
+    <!-- Win rate bar chart -->
+    <div class="cc">
+      <h3>Win Rate by Strategy (top 10)</h3>
+      <div class="u-chart-240"><canvas id="strat-chart" role="img" aria-label="Win rate by strategy"></canvas></div>
+    </div>
+
+  </div><!-- /results -->
+</main><!-- /page -->
+
+<script src="/static/backtest_page.js"></script>
+</body>
+</html>

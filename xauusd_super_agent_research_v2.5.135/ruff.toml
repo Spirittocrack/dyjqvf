@@ -1,0 +1,14 @@
+# Ruff gate for v2.5.136+ (Step 4): E9 (syntax/runtime errors) + F (pyflakes).
+# Scope: production modules, tests, build tooling. Historical snapshots under
+# archive/ and HELPING_DOCS/ are preserved evidence, not maintained code.
+exclude = ["archive", "HELPING_DOCS", "docs", "logs", "data"]
+[lint]
+select = ["E9", "F"]
+
+# v2.5.138 (T5b): the former server.py/scanner.py per-file ignores are
+# GONE. The scan loops now build an explicit scan_engine.PacketBuilders
+# registry from their module imports instead of
+# builders_from_globals(globals()), and the remaining dead imports were
+# removed, so both hosts pass the gate unsuppressed. One targeted noqa
+# remains in server.py: DB_SCHEMA_VERSION is read via globals().get()
+# in the status payload, which static analysis cannot see.

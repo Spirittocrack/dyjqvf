@@ -1,0 +1,14 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/*
+!data/*.example.csv
+!data/*.example.metadata.json
+logs/
+*.db
+*.log
+.env
+config.local.json
+backtest_results.json
